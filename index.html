@@ -32,11 +32,12 @@
         <option value="low"> Sort by Least Goals</option>
       </select>
       <select id="team-menu" onchange="addTeam(this.value)">
-        <option value="">Select Team to Add</option>
+        <option value="display">Select Team to Add</option>
         <option value="Liverpool">Liverpool</option>
         <option value="Milan">Milan</option>
         <option value="Benfica">Benfica</option>
       </select>
+      <button onclick="revealChamp()">Reveal Winner</button>
       <!-- <button onclick="resetOrder()">Reset Order</button>
       <button onclick="sortTeams()">Sort Teams</button> -->
     </div>

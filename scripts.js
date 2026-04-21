@@ -9,7 +9,7 @@
  * The comments in this file are only to help you learn how the starter code
  * works. The instructions for the project are in the README. That said, here
  * are the three things you should do first to learn about the starter code:
- * - 1 - Change something small in index.html or style.css, then reload your
+ * - 1 - Change something small in index.html or style.css, then ffrreload your
  *    browser and make sure you can see that change.
  * - 2 - On your browser, right click anywhere on the page and select
  *    "Inspect" to open the browser developer tools. Then, go to the "console"
@@ -62,6 +62,7 @@ let extraTeams = [
 // define standings 
 let standings = ["Quarter Finals", "Semi Finals", "Finals"];
 
+// works with the dropdown sorting menu
 function sortOptions(value)
 {
   if (value == "display")
@@ -81,22 +82,6 @@ function sortOptions(value)
     sortTeamsLow();
   }
 }
-
-// function addTeam(value)
-// {
-//   if (value == "Liverpool")
-//   {
-//     addTeam(value);
-//   }
-//   else if (value == "Milan")
-//   {
-//     addTeam(value);
-//   }
-//   else 
-//   {
-//     addTeam(value);
-//   }
-// }
 
 // This function adds cards the page to display the data in the array
 function showCards() 
@@ -184,16 +169,14 @@ function addTeam(team)
   }
   myTeams.push(extraTeams[n]);
   showCards();
-  // checking the console
-
 }
-
-// console.log("**addTeam**");
-// for (let i = 0; i < myTeams.length; i++)
-// {
-//   console.log(myTeams[i].name);
-//   console.log("\n");
-// }
+  // checking the console
+  // console.log("**addTeam**");
+  // for (let i = 0; i < myTeams.length; i++)
+  // {
+  //   console.log(myTeams[i].name);
+  //   console.log("\n");
+  // }
 
 // sort the teams by most goals
 function sortTeamsHigh()
@@ -289,6 +272,30 @@ for (let i = 0; i < myTeams.length; i++)
 
 // This calls the addCards() function when the page is first loaded
 document.addEventListener("DOMContentLoaded", showCards);
+
+// button that reveals the winner
+function revealChamp()
+{
+  // create new array
+  let winner = [];
+  // loop and find psg
+  for (let i = 0; i < myTeams.length; i++)
+  {
+    if (myTeams[i].name === "Paris Saint-Germain")
+    {
+      // add that to the the new array
+      winner.push(myTeams[i]);
+    }
+  }
+
+  /****** ADD MORE DESCRIPTIONS TO THE ARRAY ******/
+  // prob make it so that CL image is on the front of the card and the info on the backre
+  // set my teams = to the new array
+  myTeams = winner;
+
+  // show cards
+  showCards();
+}
 
 // function removeLastCard() {
 //   myTeams.pop(); // Remove last item in titles array
