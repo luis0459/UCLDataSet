@@ -1,31 +1,44 @@
 <!doctype html>
 <html>
   <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
+    <title>UCL 2024/35 | Home</title>
+    <meta name="description" content="teams" />
     <link rel="stylesheet" href="style.css" />
     <script type="text/javascript" src="scripts.js"></script>
   </head>
 
   <body>
     <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
+      <h1 class="title">The Big 6</h1>
     </header>
+
     <div id="card-container"></div>
-    <div class="card" style="display: none">
-      <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
-        <ul>
-          <li>Bullet Point 1</li>
-          <li>Bullet Point 2</li>
-          <li>Bullet Point 3</li>
-        </ul>
-      </div>
+    <template id="club-info">
+    <div class="card">
+      <img class="crest" src="" alt="club crest">
+        <h2 class="team-name"></h2>
+        <p class="goals"></p>
+        <p class="standing"></p>
+        <p class="top-scorer"></p>
+        <p class="ts-num"></p>
     </div>
+    </template>
+
     <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
+      <select id="sort-menu" onchange="sortOptions(this.value)">
+        <option value="display"> Select Option </option>
+        <option value="default">Reset Teams</option> 
+        <option value="high"> Sort by Most Goals</option>
+        <option value="low"> Sort by Least Goals</option>
+      </select>
+      <select id="team-menu" onchange="addTeam(this.value)">
+        <option value="">Select Team to Add</option>
+        <option value="Liverpool">Liverpool</option>
+        <option value="Milan">Milan</option>
+        <option value="Benfica">Benfica</option>
+      </select>
+      <!-- <button onclick="resetOrder()">Reset Order</button>
+      <button onclick="sortTeams()">Sort Teams</button> -->
     </div>
   </body>
 </html>

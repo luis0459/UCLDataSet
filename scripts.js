@@ -22,76 +22,287 @@
  *    with the string you added to the array, but a broken image.
  *
  */
+// images to use
+// const BG = 
+//   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/UEFA_Champions_League_logo_no_text.svg/500px-UEFA_Champions_League_logo_no_text.svg.png"
+const ARSENAL_CREST_URL =
+  "https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Arsenal_FC.svg/500px-Arsenal_FC.svg.png";
+const BARCELONA_CREST_URL =
+  "https://upload.wikimedia.org/wikipedia/en/thumb/4/47/FC_Barcelona_%28crest%29.svg/500px-FC_Barcelona_%28crest%29.svg.png";
+const DORTMUND_CREST_URL =
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Borussia_Dortmund_logo.svg/500px-Borussia_Dortmund_logo.svg.png";
+const BAYERN_CREST_URL =
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg/500px-FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg.png";
+const PSG_CREST_URL =
+  "https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Paris_Saint-Germain_F.C..svg/500px-Paris_Saint-Germain_F.C..svg.png";
+const RM_CREST_URL =
+  "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/Real_Madrid_CF.svg/500px-Real_Madrid_CF.svg.png";
+const LFC_CREST_URL = 
+  "https://upload.wikimedia.org/wikipedia/en/thumb/0/0c/Liverpool_FC.svg/500px-Liverpool_FC.svg.png";
+const ACM_CREST_URL = 
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/330px-Logo_of_AC_Milan.svg.png";
+const SLB_CREST_URL = 
+  "https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/SL_Benfica_logo.svg/500px-SL_Benfica_logo.svg.png";
 
-const FRESH_PRINCE_URL =
-  "https://upload.wikimedia.org/wikipedia/en/3/33/Fresh_Prince_S1_DVD.jpg";
-const CURB_POSTER_URL =
-  "https://m.media-amazon.com/images/M/MV5BZDY1ZGM4OGItMWMyNS00MDAyLWE2Y2MtZTFhMTU0MGI5ZDFlXkEyXkFqcGdeQXVyMDc5ODIzMw@@._V1_FMjpg_UX1000_.jpg";
-const EAST_LOS_HIGH_POSTER_URL =
-  "https://static.wikia.nocookie.net/hulu/images/6/64/East_Los_High.jpg";
-
-// This is an array of strings (TV show titles)
-let titles = [
-  "Fresh Prince of Bel Air",
-  "Curb Your Enthusiasm",
-  "East Los High",
+let myTeams = [
+  { name: "Arsenal", scored: 31, dest: 2, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
+  { name: "Barcelona", scored: 43, dest: 2, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
+  { name: "Borussia Dortmund", scored: 31, dest: 1, topScorer: "Guiassy", tsGoals: 13, url: DORTMUND_CREST_URL },
+  { name: "Bayern Munchen", scored: 31, dest: 1, topScorer: "Kane", tsGoals: 11, url: BAYERN_CREST_URL },
+  { name: "Paris Saint-Germain", scored: 38, dest:3, topScorer: "Dembele", tsGoals: 8, url: PSG_CREST_URL },
+  { name: "Real Madrid", scored: 29, dest: 1, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
 ];
-// Your final submission should have much more data than this, and
-// you should use more than just an array of strings to store it all.
 
-// This function adds cards the page to display the data in the array
-function showCards() {
-  const cardContainer = document.getElementById("card-container");
-  cardContainer.innerHTML = "";
-  const templateCard = document.querySelector(".card");
+let extraTeams = [
+  { name: "Liverpool", scored: 18, dest: 2, topScorer: "Luis Diaz", tsGoals:3, url: LFC_CREST_URL }, 
+  { name: "AC Milan", scored: 15, dest: 2, topScorer: "Gimenez", tsGoals: 6, url: ACM_CREST_URL },
+  { name: "Benfica", scored: 21, dest: 1, topScorer: "Pavlidis", tsGoals: 7, url: SLB_CREST_URL },
+];
 
-  for (let i = 0; i < titles.length; i++) {
-    let title = titles[i];
+// define standings 
+let standings = ["Quarter Finals", "Semi Finals", "Finals"];
 
-    // This part of the code doesn't scale very well! After you add your
-    // own data, you'll need to do something totally different here.
-    let imageURL = "";
-    if (i == 0) {
-      imageURL = FRESH_PRINCE_URL;
-    } else if (i == 1) {
-      imageURL = CURB_POSTER_URL;
-    } else if (i == 2) {
-      imageURL = EAST_LOS_HIGH_POSTER_URL;
-    }
-
-    const nextCard = templateCard.cloneNode(true); // Copy the template card
-    editCardContent(nextCard, title, imageURL); // Edit title and image
-    cardContainer.appendChild(nextCard); // Add new card to the container
+function sortOptions(value)
+{
+  if (value == "display")
+  {
+    loadCards();
+  }
+  else if (value == "default")
+  {
+    resetOrder();
+  }
+  else if (value == "high")
+  {
+    sortTeamsHigh();
+  }
+  else if (value == "low")
+  {
+    sortTeamsLow();
   }
 }
 
-function editCardContent(card, newTitle, newImageURL) {
-  card.style.display = "block";
+// function addTeam(value)
+// {
+//   if (value == "Liverpool")
+//   {
+//     addTeam(value);
+//   }
+//   else if (value == "Milan")
+//   {
+//     addTeam(value);
+//   }
+//   else 
+//   {
+//     addTeam(value);
+//   }
+// }
 
-  const cardHeader = card.querySelector("h2");
-  cardHeader.textContent = newTitle;
+// This function adds cards the page to display the data in the array
+function showCards() 
+{
+  const cardContainer = document.getElementById("card-container");
+  // const clubInfo = document.getElementById("club-info");
+  const templateCard = document.getElementById("club-info");
+  cardContainer.innerHTML = "";
 
-  const cardImage = card.querySelector("img");
+  // go thru each club
+  for (let i = 0; i < myTeams.length; i++) 
+  {
+    let team = myTeams[i];
+
+    let nextCard = templateCard.content.cloneNode(true); // Copy the template card
+    // nextCard.style.display = "block";
+    editCardContent(nextCard, team.name, team.scored, team.dest, team.topScorer, team.tsGoals, team.url);
+    console.log(team.name);
+
+    // const nextCard = templateCard.cloneNode(true); // Copy the template card
+    // editCardContent(nextCard, team, imageURL); // Edit title and image
+    cardContainer.appendChild(nextCard); // Add new card to the container
+    
+  }
+}
+
+function editCardContent(card, newName, newScored, newDest, newTopScorer, newTsGoals, newImageURL) 
+{
+  // card.style.display = "block";
+
+  const cardHeader = card.querySelector(".team-name");
+  cardHeader.textContent = newName;
+
+  const cardGoals = card.querySelector(".goals");
+  cardGoals.textContent = "Total Goals: " + newScored;
+
+  const cardStanding = card.querySelector(".standing");
+  cardStanding.textContent = "Made it to: " + standings[newDest - 1];
+
+  const cardTopScorer = card.querySelector(".top-scorer");
+  // const cardTsNum = card.querySelector(".ts-num");
+  cardTopScorer.textContent = " Top Scorer: " + newTopScorer + "(" + newTsGoals + ")";
+
+  const cardImage = card.querySelector(".crest");
   cardImage.src = newImageURL;
-  cardImage.alt = newTitle + " Poster";
+  cardImage.alt = newName + " *******";
+
 
   // You can use console.log to help you debug!
   // View the output by right clicking on your website,
   // select "Inspect", then click on the "Console" tab
-  console.log("new card:", newTitle, "- html: ", card);
+  console.log("new card:", newName, "- html: ", card);
+}
+
+// displays the original order
+function resetOrder()
+{
+  myTeams = [
+  { name: "Arsenal", scored: 31, dest: 2, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
+  { name: "Barcelona", scored: 43, dest: 2, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
+  { name: "Borussia Dortmund", scored: 31, dest: 1, topScorer: "Guiassy", tsGoals: 13, url: DORTMUND_CREST_URL },
+  { name: "Bayern Munchen", scored: 31, dest: 1, topScorer: "Kane", tsGoals: 11, url: BAYERN_CREST_URL },
+  { name: "Paris Saint-Germain", scored: 38, dest:3, topScorer: "Dembele", tsGoals: 8, url: PSG_CREST_URL },
+  { name: "Real Madrid", scored: 29, dest: 1, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
+  ];
+
+  showCards()
+}
+
+// lets the user add a team
+function addTeam(team)
+{  
+  let n;
+  if (team === "Liverpool")
+  {
+    n = 0;
+  }
+  else if (team === "Milan")
+  {
+    n = 1;
+  }
+  else if (team === "Benfica")
+  {
+    n = 2;
+  }
+  myTeams.push(extraTeams[n]);
+  showCards();
+  // checking the console
+
+}
+
+// console.log("**addTeam**");
+// for (let i = 0; i < myTeams.length; i++)
+// {
+//   console.log(myTeams[i].name);
+//   console.log("\n");
+// }
+
+// sort the teams by most goals
+function sortTeamsHigh()
+{
+  // loop for number of elements times
+  for (let i = 0; i < myTeams.length; i++)
+  {
+   let maxIndex = i;
+   // set element i as the current minimum 
+   let maxElement = myTeams[i].scored;
+  
+   // compare the minElement to the rest of the array
+   for (let j = i + 1; j < myTeams.length; j++)
+   {
+      // sorting from most to least
+      if (myTeams[j].scored > myTeams[maxIndex].scored)
+      {
+        maxIndex = j;
+        maxElement = myTeams[j].scored;
+      }
+      else if (myTeams[j].scored == myTeams[maxIndex].scored)
+      {
+        // sort by dest
+        if (myTeams[j].dest > myTeams[maxIndex].dest)
+        {
+          maxIndex = j;
+          maxElement = myTeams[j].scored;
+        }
+        if (myTeams[j].dest == myTeams[maxIndex].dest)
+        {
+          // sort by alphabetical order
+          if (myTeams[j].name < myTeams[maxIndex].name)
+          {
+            maxIndex = j;
+            maxElement = myTeams[j].scored;
+          }
+        }
+      }
+    }
+    // swap 
+    let temp = myTeams[i];
+    myTeams[i] = myTeams[maxIndex];
+    myTeams[maxIndex] = temp;
+  }
+  showCards();
+}
+
+// sorts the teams by least goals
+function sortTeamsLow()
+{
+  for (let i = 0; i < myTeams.length; i++)
+  {
+    let minInedex = i;
+    for (let j = i + 1; j < myTeams.length; j++)
+    {
+      // sorting by goals
+      if (myTeams[j].scored < myTeams[minInedex].scored)
+      {
+        minInedex = j;
+      }
+      else if (myTeams[j].scored == myTeams[minInedex].scored)
+      {
+        // sort by standing
+        if (myTeams[j].dest < myTeams[minInedex].dest)
+        {
+          minInedex = j;
+        }
+        if (myTeams[j].dest == myTeams[minInedex].dest)
+        {
+          // sort by alphabetical order
+          if (myTeams[j].name < myTeams[minInedex].name)
+          {
+            minInedex = j;
+          }
+        }
+      }
+    }
+    // swap
+    let temp = myTeams[i];
+    myTeams[i] = myTeams[minInedex];
+    myTeams[minInedex] = temp;
+  }
+  showCards();
+}
+
+// checking the console
+console.log("**AFTER SORT**");
+for (let i = 0; i < myTeams.length; i++)
+{
+  console.log(myTeams[i].name);
+  console.log("\n");
 }
 
 // This calls the addCards() function when the page is first loaded
 document.addEventListener("DOMContentLoaded", showCards);
 
-function quoteAlert() {
-  console.log("Button Clicked!");
-  alert(
-    "I guess I can kiss heaven goodbye, because it got to be a sin to look this good!",
-  );
-}
+// function removeLastCard() {
+//   myTeams.pop(); // Remove last item in titles array
+//   showCards(); // Call showCards again to refresh
+// }
 
-function removeLastCard() {
-  titles.pop(); // Remove last item in titles array
-  showCards(); // Call showCards again to refresh
-}
+// function quoteAlert() {
+//   console.log("Button Clicked!");
+//   alert(
+//     "I guess I can kiss heaven goodbye, because it got to be a sin to look this good!",
+//   );
+// }
+
+// function removeLastCard() {
+//   titles.pop(); // Remove last item in titles array
+//   showCards(); // Call showCards again to refresh
+// }
