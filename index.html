@@ -9,22 +9,11 @@
 
   <body>
     <header class="main-header">
-      <h1 class="title">UEFA Champions Leage 2024/25</h1>
+      <h1 class="main-title">UEFA Champions League</h1>
+      <h2 class="sub-title">2024/25</h2>
     </header>
 
-    <div id="card-container"></div>
-    <template id="club-info">
-    <div class="card">
-      <img class="crest" src="" alt="club crest">
-        <h2 class="team-name"></h2>
-        <p class="goals"></p>
-        <p class="standing"></p>
-        <p class="top-scorer"></p>
-        <p class="ts-num"></p>
-    </div>
-    </template>
-
-    <div class="footer">
+       <div class="footer">
       <select id="sort-menu" onchange="sortOptions(this.value)">
         <option value="display"> Select Option </option>
         <option value="default">Reset Teams</option> 
@@ -38,10 +27,22 @@
         <option value="Liverpool">Liverpool</option>
         <option value="Milan">Milan</option>
         <option value="Benfica">Benfica</option>
+        <option value="AstonV">Aston Villa</option>
+        <option value="Add All">Add All</option>
       </select>
       <button onclick="revealChamp()">Reveal Winner</button>
-      <!-- <button onclick="resetOrder()">Reset Order</button>
-      <button onclick="sortTeams()">Sort Teams</button> -->
     </div>
+
+    <div id="card-container"></div>
+    <template id="club-info">
+    <div class="card">
+      <img class="crest" src="" alt="club crest">
+        <h2 class="team-name"></h2>
+        <p class="goals"></p>
+        <p class="standing"></p>
+        <p class="top-scorer"></p>
+        <p class="ts-num"></p>
+    </div>
+    </template>
   </body>
 </html>

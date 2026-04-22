@@ -23,8 +23,6 @@
  *
  */
 // images to use
-// const BG = 
-//   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/UEFA_Champions_League_logo_no_text.svg/500px-UEFA_Champions_League_logo_no_text.svg.png"
 const ARSENAL_CREST_URL =
   "https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Arsenal_FC.svg/500px-Arsenal_FC.svg.png";
 const BARCELONA_CREST_URL =
@@ -43,26 +41,29 @@ const ACM_CREST_URL =
   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_of_AC_Milan.svg/330px-Logo_of_AC_Milan.svg.png";
 const SLB_CREST_URL = 
   "https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/SL_Benfica_logo.svg/500px-SL_Benfica_logo.svg.png";
+const AST_CREST_URL = 
+  "https://upload.wikimedia.org/wikipedia/en/thumb/9/9a/Aston_Villa_FC_new_crest.svg/330px-Aston_Villa_FC_new_crest.svg.png"
 
 // array of team objects. This is the default set of teams
 let myTeams = [
-  { name: "Arsenal", scored: 31, dest: 2, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
-  { name: "Barcelona", scored: 43, dest: 2, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
-  { name: "Borussia Dortmund", scored: 31, dest: 1, topScorer: "Guiassy", tsGoals: 13, url: DORTMUND_CREST_URL },
-  { name: "Bayern Munchen", scored: 31, dest: 1, topScorer: "Kane", tsGoals: 11, url: BAYERN_CREST_URL },
-  { name: "Paris Saint-Germain", scored: 38, dest:3, topScorer: "Dembele", tsGoals: 8, url: PSG_CREST_URL },
-  { name: "Real Madrid", scored: 29, dest: 1, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
+  { name: "Arsenal", scored: 31, dest: 3, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
+  { name: "Barcelona", scored: 43, dest: 3, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
+  { name: "Borussia Dortmund", scored: 31, dest: 2, topScorer: "Guiassy", tsGoals: 13, url: DORTMUND_CREST_URL },
+  { name: "Bayern Munchen", scored: 31, dest: 2, topScorer: "Kane", tsGoals: 11, url: BAYERN_CREST_URL },
+  { name: "Paris Saint-Germain", scored: 38, dest:4, topScorer: "Dembele", tsGoals: 8, url: PSG_CREST_URL },
+  { name: "Real Madrid", scored: 29, dest: 2, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
 ];
 
 // array of extra team objects
 let extraTeams = [
-  { name: "Liverpool", scored: 18, dest: 2, topScorer: "Luis Diaz", tsGoals:3, url: LFC_CREST_URL }, 
-  { name: "AC Milan", scored: 15, dest: 2, topScorer: "Gimenez", tsGoals: 6, url: ACM_CREST_URL },
-  { name: "Benfica", scored: 21, dest: 1, topScorer: "Pavlidis", tsGoals: 7, url: SLB_CREST_URL },
+  { name: "Liverpool", scored: 18, dest: 1, topScorer: "Luis Diaz", tsGoals:3, url: LFC_CREST_URL }, 
+  { name: "AC Milan", scored: 15, dest: 0, topScorer: "Gimenez", tsGoals: 6, url: ACM_CREST_URL },
+  { name: "Aston Villa", scored: 23, dest: 2, topScorer: "Rogers", tsGoals: 4, url: AST_CREST_URL },
+  { name: "Benfica", scored: 21, dest: 1, topScorer: "Pavlidis", tsGoals: 7, url: SLB_CREST_URL }
 ];
 
 // define standings 
-let standings = ["Quarter Finals", "Semi Finals", "Finals"];
+let standings = ["KO", "RO16", "Quarter Finals", "Semi Finals", "Finals"];
 
 // works with the dropdown sorting menu
 function sortOptions(value)
@@ -111,8 +112,6 @@ function showCards()
     editCardContent(nextCard, team.name, team.scored, team.dest, team.topScorer, team.tsGoals, team.url);
     console.log(team.name);
 
-    // const nextCard = templateCard.cloneNode(true); // Copy the template card
-    // editCardContent(nextCard, team, imageURL); // Edit title and image
     cardContainer.appendChild(nextCard); // Add new card to the container
     
   }
@@ -120,8 +119,6 @@ function showCards()
 
 function editCardContent(card, newName, newScored, newDest, newTopScorer, newTsGoals, newImageURL) 
 {
-  // card.style.display = "block";
-
   const cardHeader = card.querySelector(".team-name");
   cardHeader.textContent = newName;
 
@@ -129,10 +126,9 @@ function editCardContent(card, newName, newScored, newDest, newTopScorer, newTsG
   cardGoals.textContent = "Total Goals: " + newScored;
 
   const cardStanding = card.querySelector(".standing");
-  cardStanding.textContent = "Made it to: " + standings[newDest - 1];
+  cardStanding.textContent = "Made it to: " + standings[newDest];
 
   const cardTopScorer = card.querySelector(".top-scorer");
-  // const cardTsNum = card.querySelector(".ts-num");
   cardTopScorer.textContent = " Top Scorer: " + newTopScorer + "(" + newTsGoals + ")";
 
   const cardImage = card.querySelector(".crest");
@@ -149,14 +145,14 @@ function editCardContent(card, newName, newScored, newDest, newTopScorer, newTsG
 // displays the default order
 function resetOrder()
 {
-  myTeams = [
-  { name: "Arsenal", scored: 31, dest: 2, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
-  { name: "Barcelona", scored: 43, dest: 2, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
-  { name: "Borussia Dortmund", scored: 31, dest: 1, topScorer: "Guiassy", tsGoals: 13, url: DORTMUND_CREST_URL },
-  { name: "Bayern Munchen", scored: 31, dest: 1, topScorer: "Kane", tsGoals: 11, url: BAYERN_CREST_URL },
-  { name: "Paris Saint-Germain", scored: 38, dest:3, topScorer: "Dembele", tsGoals: 8, url: PSG_CREST_URL },
-  { name: "Real Madrid", scored: 29, dest: 1, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
-  ];
+myTeams = [
+  { name: "Arsenal", scored: 31, dest: 3, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
+  { name: "Barcelona", scored: 43, dest: 3, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
+  { name: "Borussia Dortmund", scored: 31, dest: 2, topScorer: "Guiassy", tsGoals: 13, url: DORTMUND_CREST_URL },
+  { name: "Bayern Munchen", scored: 31, dest: 2, topScorer: "Kane", tsGoals: 11, url: BAYERN_CREST_URL },
+  { name: "Paris Saint-Germain", scored: 38, dest:4, topScorer: "Dembele", tsGoals: 8, url: PSG_CREST_URL },
+  { name: "Real Madrid", scored: 29, dest: 2, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
+];
 
   showCards()
 }
@@ -168,16 +164,30 @@ function addTeam(team)
   if (team === "Liverpool")
   {
     n = 0;
+    myTeams.push(extraTeams[n]);
   }
   else if (team === "Milan")
   {
     n = 1;
+    myTeams.push(extraTeams[n]);
+  }
+  else if (team === "AstonV") 
+  {
+    n = 2;
+    myTeams.push(extraTeams[n]);
   }
   else if (team === "Benfica")
   {
-    n = 2;
+    n = 3;
+    myTeams.push(extraTeams[n]);
   }
-  myTeams.push(extraTeams[n]);
+  else if (team == "Add All")
+  {
+    for (let i = 0; i < extraTeams.length; i++)
+    {
+      myTeams.push(extraTeams[i]);
+    }
+  }
   showCards();
 }
   // checking the console
@@ -355,12 +365,12 @@ function sortStandingLow()
 }
 
 // checking the console
-console.log("**AFTER SORT**");
-for (let i = 0; i < myTeams.length; i++)
-{
-  console.log(myTeams[i].name);
-  console.log("\n");
-}
+// console.log("**AFTER SORT**");
+// for (let i = 0; i < myTeams.length; i++)
+// {
+//   console.log(myTeams[i].name);
+//   console.log("\n");
+// }
 
 // This calls the addCards() function when the page is first loaded
 document.addEventListener("DOMContentLoaded", showCards);
@@ -394,9 +404,4 @@ function revealChamp()
 //   alert(
 //     "I guess I can kiss heaven goodbye, because it got to be a sin to look this good!",
 //   );
-// }
-
-// function removeLastCard() {
-//   titles.pop(); // Remove last item in titles array
-//   showCards(); // Call showCards again to refresh
 // }
