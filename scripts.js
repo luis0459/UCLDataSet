@@ -44,6 +44,7 @@ const ACM_CREST_URL =
 const SLB_CREST_URL = 
   "https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/SL_Benfica_logo.svg/500px-SL_Benfica_logo.svg.png";
 
+// array of team objects. This is the default set of teams
 let myTeams = [
   { name: "Arsenal", scored: 31, dest: 2, topScorer: "Saka", tsGoals:6, url: ARSENAL_CREST_URL }, 
   { name: "Barcelona", scored: 43, dest: 2, topScorer: "Raphinha", tsGoals: 13, url: BARCELONA_CREST_URL },
@@ -53,6 +54,7 @@ let myTeams = [
   { name: "Real Madrid", scored: 29, dest: 1, topScorer: "Vinicius Jr", tsGoals: 8, url: RM_CREST_URL }
 ];
 
+// array of extra team objects
 let extraTeams = [
   { name: "Liverpool", scored: 18, dest: 2, topScorer: "Luis Diaz", tsGoals:3, url: LFC_CREST_URL }, 
   { name: "AC Milan", scored: 15, dest: 2, topScorer: "Gimenez", tsGoals: 6, url: ACM_CREST_URL },
@@ -80,6 +82,14 @@ function sortOptions(value)
   else if (value == "low")
   {
     sortTeamsLow();
+  }
+  else if (value == "standingHigh")
+  {
+    sortStandingHigh();
+  }
+  else if (value == "standingLow")
+  {
+    sortStandingLow();
   }
 }
 
@@ -136,7 +146,7 @@ function editCardContent(card, newName, newScored, newDest, newTopScorer, newTsG
   console.log("new card:", newName, "- html: ", card);
 }
 
-// displays the original order
+// displays the default order
 function resetOrder()
 {
   myTeams = [
@@ -262,6 +272,88 @@ function sortTeamsLow()
   showCards();
 }
 
+// sorts the teams based on standing from highest to lowest
+function sortStandingHigh()
+{
+  // loop number of elements times
+  for (let i = 0; i < myTeams.length; i++)
+  {
+    // set current i as current max
+    let maxIndex = i;
+
+    // cylce through the remaining indeces and compare them to the current max
+    for (let j = i + 1; j < myTeams.length; j++)
+    {
+      // looking for highest standing
+      if (myTeams[j].dest > myTeams[maxIndex].dest)
+      {
+        maxIndex = j;
+      }
+      // if both standings same, consider other comparisons
+      else if (myTeams[j].dest == myTeams[maxIndex].dest)
+      {
+        // compare by goals scored
+        if (myTeams[j].scored > myTeams[maxIndex].scored)
+        {
+          maxIndex = j;
+        }
+        else if (myTeams[j].scored == myTeams[maxIndex].scored)
+        {
+          // alphabetical order
+          if (myTeams[j].name < myTeams[maxIndex].name)
+            maxIndex = j;
+        }
+      }
+    }
+    // swap
+    let temp = myTeams[i];
+    myTeams[i] = myTeams[maxIndex];
+    myTeams[maxIndex] = temp;
+  }
+  showCards();
+}
+
+// sorts the teams based on standing from lowest to highest
+function sortStandingLow()
+{
+  // loop number of elements times
+  for (let i = 0; i < myTeams.length; i++)
+  {
+    // set current i as current max
+    let minIndex = i;
+
+    // cylce through the remaining indeces and compare them to the current max
+    for (let j = i + 1; j < myTeams.length; j++)
+    {
+      // looking for highest standing
+      if (myTeams[j].dest < myTeams[minIndex].dest)
+      {
+        minIndex = j;
+      }
+      // if both standings same, consider other comparisons
+      else if (myTeams[j].dest == myTeams[minIndex].dest)
+      {
+        // compare by goals scored
+        if (myTeams[j].scored < myTeams[minIndex].scored)
+        {
+          minIndex = j;
+        }
+        else if (myTeams[j].scored == myTeams[minIndex].scored)
+        {
+          // alphabetical order
+          if (myTeams[j].name < myTeams[minIndex].name)
+            minIndex = j;
+        }
+      }
+    }
+    // swap
+    let temp = myTeams[i];
+    myTeams[i] = myTeams[minIndex];
+    myTeams[minIndex] = temp;
+  }
+  showCards();
+}
+
 // checking the console
 console.log("**AFTER SORT**");
 for (let i = 0; i < myTeams.length; i++)
@@ -288,12 +380,7 @@ function revealChamp()
     }
   }
 
-  /****** ADD MORE DESCRIPTIONS TO THE ARRAY ******/
-  // prob make it so that CL image is on the front of the card and the info on the backre
-  // set my teams = to the new array
   myTeams = winner;
-
-  // show cards
   showCards();
 }
 

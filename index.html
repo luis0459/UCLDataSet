@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>UCL 2024/35 | Home</title>
+    <title>UCL 2024/25 | Home</title>
     <meta name="description" content="teams" />
     <link rel="stylesheet" href="style.css" />
     <script type="text/javascript" src="scripts.js"></script>
@@ -9,7 +9,7 @@
 
   <body>
     <header class="main-header">
-      <h1 class="title">The Big 6</h1>
+      <h1 class="title">UEFA Champions Leage 2024/25</h1>
     </header>
 
     <div id="card-container"></div>
@@ -30,6 +30,8 @@
         <option value="default">Reset Teams</option> 
         <option value="high"> Sort by Most Goals</option>
         <option value="low"> Sort by Least Goals</option>
+        <option value="standingHigh">Sort by Highest Standing</option>
+        <option value="standingLow">Sort by Lowest Standing</option>
       </select>
       <select id="team-menu" onchange="addTeam(this.value)">
         <option value="display">Select Team to Add</option>
